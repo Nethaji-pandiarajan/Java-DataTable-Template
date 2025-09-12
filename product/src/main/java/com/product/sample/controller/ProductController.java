@@ -52,10 +52,22 @@ public class ProductController {
         return ResponseEntity.ok(productService.updateProduct(id, product));
     }
 
-    // DELETE
-    @DeleteMapping("/{id}")
-    public ResponseEntity<String> deleteProduct(@PathVariable Long id) {
-        productService.deleteProduct(id);
-        return ResponseEntity.ok("Product deleted successfully!");
+	/*
+	 * // DELETE
+	 * 
+	 * @DeleteMapping("/{id}") public ResponseEntity<String>
+	 * deleteProduct(@PathVariable Long id) { productService.deleteProduct(id);
+	 * return ResponseEntity.ok("Product deleted successfully!"); }
+	 */
+ // DELETE using GET with request param
+    @PostMapping("/delete")
+    public ResponseEntity<String> deleteProduct(@RequestParam Long id) {
+        boolean deleted = productService.deleteProduct(id);
+        if (deleted) {
+            return ResponseEntity.ok("Product deleted successfully!");
+        } else {
+            return ResponseEntity.status(404).body("Product not found!");
+        }
     }
+
 }

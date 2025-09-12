@@ -50,10 +50,14 @@ public class ProductService {
     }
 
     // Delete
-    public void deleteProduct(Long id) {
+    public boolean deleteProduct(Long id) {
         if (!productRepository.existsById(id)) {
             throw new RuntimeException("Product not found!");
         }
         productRepository.deleteById(id);
+        if (!productRepository.existsById(id)) {
+            return true;
+        }
+		return false;
     }
 }
